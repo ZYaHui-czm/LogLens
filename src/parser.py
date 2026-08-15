@@ -1,14 +1,10 @@
 from src.log_entry import LogEntry
-import re
+from config import PATTERN
+from src.exception import LogFileNotFoundError
 import os
+import logging
 
-
-class LogFileNotFoundError(FileNotFoundError):
-    def __init__(self):
-        super().__init__(f'日志文件不存在')
-
-
-PATTERN = re.compile(r'^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) (INFO|WARN|ERROR|DEBUG) (\w+) (.+)$')
+logger = logging.getLogger(__name__)
 
 def parse_log(filepath: str) -> list[LogEntry]:
     """解析日志文件,返回LogEntry列表;跳过无法解析的行并计数"""
@@ -29,5 +25,5 @@ def parse_log(filepath: str) -> list[LogEntry]:
                 entries.append(LogEntry(*m.groups()))
             else:
                 skipped += 1
-
+    logger.warning(f"跳过 {skipped} 条无法解析的行")
     return entries

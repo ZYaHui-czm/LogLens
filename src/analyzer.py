@@ -22,11 +22,11 @@ def analyze_logs(entries: list[LogEntry]) -> dict:
                 "error_sources": {},
                 "top_messages": [],
                 "day_errors": {}}
+    
     errors = df[df["level"] == "ERROR"]
     hourly_errors = errors["dt"].dt.hour.value_counts().sort_index()
     hourly_errors = hourly_errors.reindex(range(24), fill_value=0)
     day_errors = errors["dt"].dt.strftime("%Y-%m-%d").value_counts().sort_index()
-
 
     result = {
         "total": len(df),

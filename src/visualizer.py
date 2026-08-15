@@ -1,13 +1,7 @@
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-
-plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei']
-plt.rcParams['axes.unicode_minus'] = False
-
-SAVE_KW = dict(dpi = 150,
-               bbox_inches = 'tight')
-
+from config import SAVE_KW
 
 def plot_hourly_errors(hourly: dict, output: str = "hourly_errors.png"):
     '''绘制错误按小时分布趋势图'''
