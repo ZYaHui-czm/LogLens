@@ -10,7 +10,7 @@
 - visualizer：趋势折线图 + 级别饼图 + 来源柱状图
 
 ## 结构
-
+```
 LogLens/                      
 │
 ├── src/                           # 核心源码包
@@ -24,22 +24,31 @@ LogLens/
 ├── tests/                         # 测试目录
 │   ├── test_analyzer.py           # analyzer 单元测试
 │   └── test_parser.py             # parser 单元测试
-
+```
 
 ## 快速开始
 
 ### 克隆
+```
 git clone https://github.com/ZYaHui-czm/LogLens.git
+```
 
 ### 配置环境
+```
 python -m venv .venv
+```
 
 ### 安装依赖库
+```
 .venv\Scripts\pip install -r requirements.txt
+```
 
 ### 运行程序(sample为示例日志，实际使用请替换为对应日志)
+```
 .venv\Scripts\python.exe main.py sample.log -v 
+```
 
 ## 测试(实际使用中日志文件不同，对应的测试需要修改)
-
+```
 .venv\Scripts\python.exe -m pytest tests/ -v
+```
