@@ -1,4 +1,4 @@
-
+'''报告生成模块'''
 
 
 def generate_report(stats: dict, output: str = "report.md") -> None:

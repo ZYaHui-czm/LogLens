@@ -1,5 +1,9 @@
 # 缓存
 __pycache__/
+*cache
+
+# 个人设置
+.vscode
 
 # 环境
 .env
